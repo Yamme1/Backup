@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "repository": "Yamme1/Backup",
+  "default_branch": "main",
+  "project_type": "backup",
+  "detected_primary_language": "UNVERIFIED",
+  "canonical_repository": "https://github.com/Yamme1/Backup",
+  "production": {
+    "status": "UNVERIFIED",
+    "urls": [],
+    "deploy_source": "UNVERIFIED"
+  },
+  "runtime": {
+    "package_manager": "AUTO-DETECT",
+    "entrypoints": [],
+    "health_checks": []
+  },
+  "data_stores": [],
+  "scheduled_jobs": [],
+  "external_services": [],
+  "secret_storage": "UNVERIFIED - record names and locations, never values",
+  "last_verified_utc": "2026-07-31T15:34:26Z"
+}

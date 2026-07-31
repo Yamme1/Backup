@@ -1,0 +1,25 @@
+name: AI handoff contract
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-handoff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Require a session record with repository changes
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            scripts/check-ai-handoff.sh "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}"
+          elif [[ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]]; then
+            scripts/check-ai-handoff.sh "${{ github.event.before }}" "${{ github.sha }}"
+          else
+            scripts/check-ai-handoff.sh "$(git hash-object -t tree /dev/null)" "${{ github.sha }}"
+          fi
